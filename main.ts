@@ -80,7 +80,8 @@ let row=J(ev(a1)),col=al==3?J(ev(a2)):1;if(al<3&&h<2&&w>1){col=row;row=1}
 if(row<1||col<1)TH(EV);if(row>h||col>w)TH(ER);return G(x1+col-1,y1+row-1)}
 case'MATCH':{CK(g,2,3);const[vv,rc]=VR(a0,a1),t=al==3?Math.sign(J(ev(a2))):1;
 if(rc[3]>rc[1]&&rc[2]>rc[0])TH(EA);return YG(V(rc),vv,t)+1}
-default:TH(EM)}};
+default:TH(EM)}},
+FM=v=>IE(v)?ET[v[0]]:v==null?'0':!R(v)?v+'':R(v)==1?'"'+v+'"':v?'TRUE':'FALSE';
 for(const id of f.readdirSync(I)){const p=O+'/'+id;f.mkdirSync(p,{recursive:true});
 cells=[];memo=[];const order=[],edges=[];
 for(const line of f.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n')){
@@ -91,6 +92,5 @@ else cells[k]=ct[0]=="'"?ct.slice(1):ct=='TRUE'?true:ct=='FALSE'?false:/^-?\d+(\
 for(const[,k]of order){const seen=[],st=[...edges[k]];
 while(st.length){const x=st.pop();if(x==k){memo[k]=EC;break}
 if(!seen[x]){seen[x]=1;st.push(...(edges[x]||[]))}}}
-let out='';for(const[ref,k]of order){const v=G(k%32,(k/32)|0),r=R(v);
-out+=ref+'\t'+(IE(v)?ET[v[0]]:v==null?'0':!r?v+'':r==1?'"'+v+'"':v?'TRUE':'FALSE')+'\n'}
+let out='';for(const[ref,k]of order)out+=ref+'\t'+FM(G(k%32,(k/32)|0))+'\n';
 f.writeFileSync(p+'/values.txt',out)}
