@@ -370,7 +370,7 @@ function call(name, args) {
       const total = y * 12 + (m - 1);
       const yy = Math.floor(total / 12), mm = total - yy * 12 + 1;
       const serial = daysFromCivil(yy, mm, 1) + (d - 1) + 25569;
-      return serial >= 61 && serial <= 2958465 ? serial : EN;
+      return serial < 61 || serial > 2958465 ? EN : serial;
     }
     case 'YEAR': case 'MONTH': case 'DAY': {
       if (args.length !== 1) return EV;
@@ -379,7 +379,7 @@ function call(name, args) {
       const x = toNum(v);
       if (isE(x)) return x;
       const serial = Math.floor(x);
-      if (!(serial >= 61 && serial <= 2958465)) return EN;
+      if (serial < 61 || serial > 2958465) return EN;
       const parts = civilFromSerial(serial);
       return name === 'YEAR' ? parts[0] : name === 'MONTH' ? parts[1] : parts[2];
     }
